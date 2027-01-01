@@ -1,3 +1,5 @@
+@use "sass:color";
+@use "sass:math";
 
 @mixin github_badge( $color:#A00, $rotate:45deg ) {
 	/* * Github Badge * */
@@ -13,7 +15,7 @@
 		z-index: 100;
 
 		a {
-			border: 1px solid lighten($color,50);
+			border: 1px solid color.adjust($color, $lightness: math.min(50%, 100% - color.channel($color, "lightness", $space: hsl)));
 			color: #fff;
 			display: block;
 			font: bold 81.25% 'Helvetiva Neue', Helvetica, Arial, sans-serif;
