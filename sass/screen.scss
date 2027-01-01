@@ -1,21 +1,22 @@
-@import "github_badge.scss";
+@use "sass:color";
+@use "github_badge";
 
 $headerbg: #3498DB;
-$headerInner: darken($headerbg, 10%);
+$headerInner: color.adjust($headerbg, $lightness: -10%);
 $headerContrast: white;
 
-$headerComplement: complement($headerbg);
-$headerInnerComplement: complement($headerInner);
+$headerComplement: color.complement($headerbg);
+$headerInnerComplement: color.complement($headerInner);
 
-$htagBorder: lighten($headerComplement, 20%);
+$htagBorder: color.adjust($headerComplement, $lightness: 20%);
 
-$mainbg: lighten(desaturate($headerbg, 40%), 20%);
+$mainbg: color.adjust(color.adjust($headerbg, $saturation: -40%), $lightness: 20%);
 $mainInner: $headerContrast;
 
 // $footerbg: #2C3E50;
 // $footerInner: #34495E;
-$footerbg: darken($headerbg, 10);
-$footerInner: darken($headerInner, 10);
+$footerbg: color.adjust($headerbg, $lightness: -10%);
+$footerInner: color.adjust($headerInner, $lightness: -10%);
 
 %force-wrap {
   white-space: pre;
@@ -263,7 +264,7 @@ body {
 			padding: 10px 40px;
 
 			background: $mainInner;
-			color: lighten(invert($mainInner), 10%);
+			color: color.adjust(color.invert($mainInner), $lightness: 10%);
 		}
 	}
 
@@ -320,7 +321,7 @@ pre {
 #content_struct {
 	border-radius: 8px;
 
-	background: mix($mainbg, $mainInner);
+	background: color.mix($mainbg, $mainInner);
 	font-size: 12px;
 	line-height: 1.4em;
 	float: right;
@@ -342,7 +343,7 @@ pre {
 
 }
 
-@include github_badge( $headerComplement );
+@include github_badge.github_badge( $headerComplement );
 
 @media screen and (max-width: 1100px) {
 	.github_badge {
